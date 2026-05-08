@@ -267,13 +267,13 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    if (m_use_transport_layer == SOCKET_TRANSPORT_TYPE_PCI_DOE) {
+    //if (m_use_transport_layer == SOCKET_TRANSPORT_TYPE_PCI_DOE) {
         status = pci_doe_init_responder ();
         if (LIBSPDM_STATUS_IS_ERROR(status)) {
             printf("pci_doe_init_responder - %x\n", (uint32_t)status);
             return 1;
         }
-    }
+   // }
 
     if (m_use_transport_layer == SOCKET_TRANSPORT_TYPE_TCP) {
         /* The IANA has assigned port number 4194 for SPDM */
