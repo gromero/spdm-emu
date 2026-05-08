@@ -189,8 +189,8 @@ void *spdm_server_init(void)
         libspdm_register_transport_layer_func(
             spdm_context,
             LIBSPDM_MAX_SPDM_MSG_SIZE,
-            0,
-            0,
+            LIBSPDM_TRANSPORT_HEADER_SIZE,
+            LIBSPDM_TRANSPORT_TAIL_SIZE,
             spdm_transport_none_encode_message,
             spdm_transport_none_decode_message);
     } else {
