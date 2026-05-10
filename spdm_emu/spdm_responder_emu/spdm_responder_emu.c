@@ -29,9 +29,15 @@ bool platform_server(const SOCKET socket)
     uint8_t response[LIBPCIDOE_MAX_NON_SPDM_MESSAGE_SIZE];
     size_t response_size;
     uint32_t session_id;
+    uint32_t command;
 
     while (true) {
-        status = libspdm_responder_dispatch_message(m_spdm_context);
+        command = read_command(socket);
+        transport_type = read_transport_type(socket);	
+
+
+         
+        status = libspdm_responder_dispatch_message(m_spdm_context, &m_command);
         if (status == LIBSPDM_STATUS_SUCCESS) {
             /* success dispatch SPDM message*/
         }
@@ -169,6 +175,11 @@ bool platform_server(const SOCKET socket)
             }
             break;
 
+        case SOCKET_SPDM_COMMAND_DIRECT:
+	   exit(40);
+	   break;
+
+
         default:
             printf("Unrecognized platform interface command %x\n",
                    m_command);
@@ -280,6 +291,9 @@ int main(int argc, char *argv[])
         result = platform_server_routine(TCP_SPDM_PLATFORM_PORT);
     }
     else {
+	if (m_create_non_spdm_port) {
+            exit(66);
+	}
         result = platform_server_routine(DEFAULT_SPDM_PLATFORM_PORT);
     }
 

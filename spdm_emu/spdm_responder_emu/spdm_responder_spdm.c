@@ -103,7 +103,8 @@ libspdm_return_t spdm_device_receive_message(void *spdm_context,
                );
         return LIBSPDM_STATUS_RECEIVE_FAIL;
     }
-    if (m_command == SOCKET_SPDM_COMMAND_NORMAL) {
+    if (m_command == SOCKET_SPDM_COMMAND_NORMAL ||
+        m_command == SOCKET_SPDM_COMMAND_DIRECT) {
 
         /* Cache the message in case it is not for SPDM.*/
 

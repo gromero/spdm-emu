@@ -25,6 +25,7 @@ extern uint32_t m_use_transport_layer;
 extern uint32_t m_use_tcp_role_inquiry;
 extern uint8_t m_use_version;
 extern uint8_t m_use_secured_message_version;
+extern bool m_create_non_spdm_port;
 extern uint32_t m_use_requester_capability_flags;
 extern uint32_t m_use_responder_capability_flags;
 extern uint32_t m_use_capability_flags;

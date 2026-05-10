@@ -44,6 +44,7 @@ void print_usage(const char *name)
     printf("   [--tcp_sub RI|NO_RI]\n");
     printf("   [--ver 1.0|1.1|1.2|1.3]\n");
     printf("   [--sec_ver 1.0|1.1|1.2]\n");
+    printf("   [--non_spdm\n");
     printf(
         "   [--cap CACHE|CERT|CHAL|MEAS_NO_SIG|MEAS_SIG|MEAS_FRESH|ENCRYPT|MAC|MUT_AUTH|KEY_EX|PSK|PSK_WITH_CONTEXT|ENCAP|HBEAT|KEY_UPD|HANDSHAKE_IN_CLEAR|PUB_KEY_ID|CHUNK|ALIAS_CERT|SET_CERT|CSR|CERT_INSTALL_RESET|EP_INFO_NO_SIG|EP_INFO_SIG|MEL|EVENT|MULTI_KEY_ONLY|MULTI_KEY_NEG|GET_KEY_PAIR_INFO|SET_KEY_PAIR_INFO]\n");
     printf("   [--hash SHA_256|SHA_384|SHA_512|SHA3_256|SHA3_384|SHA3_512|SM3_256]\n");
@@ -85,6 +86,8 @@ void print_usage(const char *name)
     printf("   [--ver] is version. By default, all are used.\n");
     printf(
         "   [--sec_ver] is secured message version. By default, all are used.\n");
+    printf(
+        "   [--non_spdm] is used to open a second TCP port (2424) that exposes directly the protocols running over SPDM.\n");
     printf(
         "   [--cap] is capability flags. Multiple flags can be set together. Please use ',' for them.\n");
     printf(
@@ -609,6 +612,13 @@ void process_args(char *program_name, int argc, char *argv[])
                 print_usage(program_name);
                 exit(0);
             }
+        }
+
+        if (strcmp(argv[0], "--non_spdm") == 0) {
+            m_create_non_spdm_port = true;
+            argc -= 1;
+            argv += 1;
+	    continue;
         }
 
         if (strcmp(argv[0], "--cap") == 0) {
